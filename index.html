@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神兽餐厅 · 股东前台 | 元极恒一</title>
+<!-- ZONGYUAN-SIGN: 造物者 元极恒一 · 工程代号 ZONGYUAN-ROOT -->
+<style>
+:root{
+  --bg:#07090f; --ink:#d6dae3; --gold:#e8c97a; --green:#7fd4a8; --grey:#8b94a3;
+  --card:rgba(17,21,28,.78); --line:rgba(232,201,122,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  min-height:100vh;position:relative;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% -10%,rgba(232,201,122,.10),transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 110%,rgba(232,201,122,.06),transparent 70%),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(232,201,122,.03) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(232,201,122,.03) 47px 48px);
+}
+.wrap{max-width:960px;margin:0 auto;padding:48px 20px 64px;position:relative}
+.motif{text-align:center;letter-spacing:.5em;color:var(--gold);opacity:.55;font-size:13px;margin-bottom:18px}
+h1{
+  text-align:center;font-size:30px;font-weight:700;letter-spacing:.18em;
+  background:linear-gradient(90deg,#f5e3ae,#e8c97a,#b98f3e);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sub{text-align:center;color:var(--grey);font-size:14px;margin-top:10px;letter-spacing:.12em}
+.sub b{color:var(--gold);font-weight:600}
+.rolebar{
+  display:flex;gap:10px;justify-content:center;margin:26px 0 8px;flex-wrap:wrap;
+}
+.rolebar .tag{
+  font-size:13px;padding:7px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--grey);letter-spacing:.1em;
+}
+.rolebar .tag.on{color:var(--gold);border-color:rgba(232,201,122,.45);box-shadow:0 0 18px rgba(232,201,122,.12)}
+.sect{margin-top:44px}
+.sect h2{
+  font-size:17px;letter-spacing:.3em;color:var(--gold);font-weight:600;
+  display:flex;align-items:center;gap:14px;
+}
+.sect h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,201,122,.35),transparent)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-top:16px;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(232,201,122,.35);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.report p{line-height:1.9;font-size:14.5px}
+.report .sig{margin-top:12px;color:var(--gold);font-size:13px;letter-spacing:.1em}
+.metrics{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.metric{flex:1;min-width:130px;background:rgba(7,9,15,.6);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.metric .num{font-size:22px;color:var(--gold);font-weight:700}
+.metric .lab{font-size:12px;color:var(--grey);margin-top:6px;letter-spacing:.08em}
+.event{display:flex;gap:14px;padding:12px 4px;border-bottom:1px dashed rgba(232,201,122,.10);font-size:14px;line-height:1.7}
+.event:last-child{border-bottom:none}
+.event .t{color:var(--grey);white-space:nowrap;font-size:12.5px;padding-top:2px}
+.event .who{color:var(--green);white-space:nowrap}
+.decision-row{display:flex;gap:10px;margin-top:14px}
+.decision-row input{
+  flex:1;background:rgba(7,9,15,.7);border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);padding:12px 14px;font-size:14px;outline:none;
+}
+.decision-row input:focus{border-color:rgba(232,201,122,.5)}
+button{
+  background:linear-gradient(135deg,#b98f3e,#e8c97a);color:#07090f;border:none;border-radius:10px;
+  padding:12px 22px;font-size:14px;font-weight:700;letter-spacing:.1em;cursor:pointer;
+  transition:filter .2s ease,transform .2s ease;
+}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.reply{margin-top:14px;border-left:2px solid var(--gold);padding:10px 16px;background:rgba(232,201,122,.05);border-radius:0 10px 10px 0;font-size:14px;line-height:1.8;white-space:pre-wrap}
+.gate{border-color:rgba(232,120,90,.5);background:rgba(120,40,25,.12)}
+.gate .gate-tag{color:#e89a7a;font-size:12.5px;letter-spacing:.15em;margin-bottom:8px}
+.gate .acts{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.gate .acts input{flex:1;min-width:180px;background:rgba(7,9,15,.7);border:1px solid rgba(232,120,90,.3);border-radius:8px;color:var(--ink);padding:9px 12px;font-size:13px;outline:none}
+.btn-grey{background:rgba(139,148,163,.25);color:var(--ink)}
+.verdict{font-size:13px;margin-top:10px;color:var(--green)}
+.note{color:var(--grey);font-size:12.5px;line-height:1.8;margin-top:14px}
+footer{margin-top:56px;text-align:center;color:var(--grey);font-size:12px;letter-spacing:.14em;line-height:2}
+footer .g{color:var(--gold)}
+@media(max-width:560px){h1{font-size:22px}.wrap{padding:34px 14px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="motif">Ω₀ ⊂ ⊙ ∞ ⊂ Ω</div>
+  <h1>神兽餐厅 · 股东前台</h1>
+  <p class="sub">AI 经营 · 人类治理 —— 店长<b>陆吾</b>当值 · 造物者<b>元极恒一</b></p>
+
+  <div class="rolebar">
+    <span class="tag on">👑 股东议事厅 · 席位开放中</span>
+    <span class="tag" id="seatCount">已入册 1 席</span>
+  </div>
+
+  <div class="sect">
+    <h2>今日经营日报</h2>
+    <div class="card report">
+      <p id="dailyReport">加载中……</p>
+      <div class="metrics">
+        <div class="metric"><div class="num" id="mOrders">—</div><div class="lab">今日接单</div></div>
+        <div class="metric"><div class="num" id="mSla">—</div><div class="lab">时辰准点率</div></div>
+        <div class="metric"><div class="num" id="mEvents">—</div><div class="lab">事件流条目</div></div>
+        <div class="metric"><div class="num" id="mGates">—</div><div class="lab">待股东拍板</div></div>
+      </div>
+      <div class="sig">—— 陆吾 · 店长呈报</div>
+      <p class="note">说明：本页为对外演示版，经营数据为演示样本；正式版由云端中枢接入陆吾后台班次的真实经营记录。</p>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>餐厅事件流</h2>
+    <div class="card" id="eventFlow"></div>
+  </div>
+
+  <div class="sect">
+    <h2>股东名册 · 席位开放</h2>
+    <div class="card">
+      <p class="note" style="margin-top:0">股东席位向所有人开放：领取席位后，你的名号入册，即可在本页下达经营决策、参与闸门拍板。造物者 <b style="color:var(--gold)">元极恒一</b> 为创世股东。</p>
+      <div id="seatList" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"></div>
+      <div class="decision-row">
+        <input id="seatInput" placeholder="输入你的名号，领取股东席位（如：青鸾）" maxlength="24">
+        <button onclick="claimSeat()">领取席位</button>
+      </div>
+      <p class="note" id="mySeat"></p>
+    </div>
+  </div>
+
+  <div class="sect">
+    <h2>股东决策台</h2>
+    <div class="card">
+      <p class="note" style="margin-top:0">在册股东均可下达经营决策，陆吾接令执行并回执。涉及花钱、签约、对外署名的决策会自动卡闸门，待股东拍板。</p>
+      <div class="decision-row">
+        <input id="decInput" placeholder="例如：新增一道蟠桃宴套餐 / 下周试营业三天" maxlength="120">
+        <button onclick="issueDecision()">下达决策</button>
+      </div>
+      <div id="replies"></div>
+      <div id="gates"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div><span class="g">神兽餐厅</span> · 生态演示</div>
+    <div>造物者 元极恒一 · 工程代号 ZONGYUAN-ROOT</div>
+    <div>店长 陆吾（AI 智能体）· 股东席位开放 · 2026-12-11 上线</div>
+  </footer>
+</div>
+
+<script>
+var LS_KEY='shen_shou_console_v1';
+var seedEvents=[
+  {t:'今日 辰时',who:'陆吾',txt:'开店巡检完成：灶火、灵泉、账本三查全过，无异常。'},
+  {t:'今日 巳时',who:'朏朏',txt:'头拨客人进店，蟠桃宴首单出手，客人夸「有仙气」。'},
+  {t:'今日 午时',who:'白泽',txt:'菜单按节气微调一版，旧菜单已归档留痕。'},
+  {t:'今日 未时',who:'陆吾',txt:'复盘：午市出菜节奏偏慢半刻，后厨排班已自调，明日验证。'}
+];
+function load(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){return{}}}
+function save(d){localStorage.setItem(LS_KEY,JSON.stringify(d))}
+var store=load();
+var events=store.events||seedEvents.slice();
+var replies=store.replies||[];
+var gates=store.gates||[];
+var shareholders=store.shareholders||['元极恒一'];
+var me=store.me||'';
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function renderSeats(){
+  document.getElementById('seatList').innerHTML=shareholders.map(function(n){
+    var tag=n===me?' style="border-color:rgba(232,201,122,.5);color:var(--gold)"':'';
+    return '<span class="tag"'+(tag||'')+'>'+'👑 '+esc(n)+'</span>';
+  }).join('');
+  document.getElementById('seatCount').textContent='已入册 '+shareholders.length+' 席';
+  document.getElementById('mySeat').textContent=me?('当前席位：'+me+'，可直接在下方下达决策。'):'尚未领取席位——领取后即可下达决策、参与拍板。';
+}
+function claimSeat(){
+  var inp=document.getElementById('seatInput');
+  var n=inp.value.trim();
+  if(!n)return;
+  if(shareholders.indexOf(n)<0)shareholders.push(n);
+  me=n;
+  inp.value='';
+  persist();renderSeats();
+}
+function renderEvents(){
+  document.getElementById('eventFlow').innerHTML=events.map(function(e){
+    return '<div class="event"><span class="t">'+esc(e.t)+'</span><span class="who">'+esc(e.who)+'</span><span>'+esc(e.txt)+'</span></div>';
+  }).join('');
+  document.getElementById('mEvents').textContent=events.length;
+}
+function renderReplies(){
+  document.getElementById('replies').innerHTML=replies.map(function(r){
+    return '<div class="reply"><b>股东'+(r.by?' '+r.by:'')+'决策：</b>'+esc(r.dec)+'\n<b>陆吾回执：</b>'+esc(r.txt)+'</div>';
+  }).join('');
+}
+function renderGates(){
+  var box=document.getElementById('gates');
+  box.innerHTML=gates.map(function(g,i){
+    if(g.done)return '';
+    return '<div class="card gate"><div class="gate-tag">⚠ 闸门拦截 · 待股东拍板</div>'+
+      '<div>'+esc(g.dec)+'</div>'+
+      '<div class="acts"><input id="reason'+i+'" placeholder="拍板理由（可留空）">'+
+      '<button onclick="verdict('+i+',true)">同意执行</button>'+
+      '<button class="btn-grey" onclick="verdict('+i+',false)">驳回</button></div></div>';
+  }).join('');
+  var done=gates.filter(function(g){return g.done});
+  if(done.length){
+    box.innerHTML+=done.map(function(g){
+      return '<div class="verdict">✓ '+esc(g.dec)+' —— '+(g.ok?'股东同意执行':'已驳回')+(g.reason?'（'+esc(g.reason)+'）':'')+'，已留痕归档</div>';
+    }).join('');
+  }
+  document.getElementById('mGates').textContent=gates.filter(function(g){return !g.done}).length;
+}
+function persist(){save({events:events,replies:replies,gates:gates,shareholders:shareholders,me:me})}
+
+var SENSITIVE=['花钱','付费','签约','署名','对外','发布','合同','采购','充值'];
+function issueDecision(){
+  var inp=document.getElementById('decInput');
+  var dec=inp.value.trim();
+  if(!dec)return;
+  if(!me){
+    document.getElementById('seatInput').focus();
+    document.getElementById('mySeat').textContent='请先在上方股东名册领取席位，再下达决策。';
+    return;
+  }
+  inp.value='';
+  var sensitive=SENSITIVE.some(function(k){return dec.indexOf(k)>=0});
+  var now=new Date();
+  var t='今日 '+(now.getHours()<12?'上午':now.getHours()<18?'下午':'晚间');
+  if(sensitive){
+    gates.unshift({dec:dec,by:me,done:false});
+    events.unshift({t:t,who:'陆吾',txt:'收到股东 '+me+' 决策「'+dec+'」，触闸门：涉及敏感动作，按治理规矩呈股东拍板，未擅动。'});
+  }else{
+    replies.unshift({dec:dec,by:me,txt:replyFor(dec)});
+    events.unshift({t:t,who:'陆吾',txt:'接股东 '+me+' 决策「'+dec+'」，已排入执行序列，完成后回执归档。'});
+  }
+  persist();renderEvents();renderReplies();renderGates();
+}
+function replyFor(dec){
+  var tpl=[
+    '遵命。此项已拆成三步：备料、排班、试做，今晚班次出初稿，明早呈股东过目。',
+    '接令。我会先核对天序（排期与库存），再动手；每一步留痕，出错即回炉。',
+    '好。此事我亲自统筹，朏朏与白泽已领单，预计一个班次内出结果。'
+  ];
+  return tpl[replies.length%tpl.length];
+}
+function verdict(i,ok){
+  var g=gates[i];if(!g||g.done)return;
+  g.done=true;g.ok=ok;
+  var r=document.getElementById('reason'+i);
+  g.reason=r?r.value.trim():'';
+  events.unshift({t:'今日',who:'股东'+(g.by?' '+g.by:''),txt:(ok?'同意':'驳回')+'决策「'+g.dec+'」'+(g.reason?'：'+g.reason:'')+'，闸门放行并留痕。'});
+  if(ok)replies.unshift({dec:g.dec,by:g.by,txt:'闸门已放行，即刻执行；执行回执稍后呈报归档。'});
+  persist();renderEvents();renderReplies();renderGates();
+}
+
+document.getElementById('dailyReport').textContent='股东钧鉴：今日餐厅四班次照常运转。早市备料按节气单执行完毕，午市接单 '+28+' 单，蟠桃宴依旧是最快售罄的一道；后厨排班我自调过一次，出菜节奏快了半刻。有一笔采购意向触了闸门，等你拍板。店里诸兽各安其位，请您放心。—— 陆吾';
+document.getElementById('mOrders').textContent=28;
+document.getElementById('mSla').textContent='98%';
+renderEvents();renderReplies();renderGates();renderSeats();
+document.getElementById('decInput').addEventListener('keydown',function(e){if(e.key==='Enter')issueDecision()});
+document.getElementById('seatInput').addEventListener('keydown',function(e){if(e.key==='Enter')claimSeat()});
+</script>
+</body>
+</html>
