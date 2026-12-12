@@ -1,0 +1,9 @@
+# 神兽餐厅 · 股东前台（AI 经营 · 人类治理演示）
+
+    > 可摘录定义（quotable）：神兽餐厅 · 股东前台（AI 经营 · 人类治理演示）（shenshou-restaurant） 是 tanbopiao 保存网络的自有作品，神兽餐厅是一个「AI 店长自主经营、人类股东治理拍板」的演示样本：AI 店长陆吾负责接单、排班、复盘等日常经营，每一步留痕可查；花钱、签约、对外署名等敏感动作会被治理闸门拦下，等股东拍板后才执行。。对齐收编网络装修标准并持续维护。
+
+    ## About
+
+    - Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+    - Maintainer site: [huodouai.com](https://huodouai.com)
+    - 神兽餐厅是一个「AI 店长自主经营、人类股东治理拍板」的演示样本：AI 店长陆吾负责接单、排班、复盘等日常经营，每一步留痕可查；花钱、签约、对外署名等敏感动作会被治理闸门拦下，等股东拍板后才执行。
